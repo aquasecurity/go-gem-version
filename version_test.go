@@ -86,6 +86,14 @@ func TestVersion_Compare(t *testing.T) {
 
 		{"5.a", "5.0.0.rc2", -1},
 		{"5.x", "5.0.0.rc2", 1},
+
+		// a run of letters is one segment, as in RubyGems' /[0-9]+|[a-z]+/i
+		{"1.beta", "1.b", 1},
+		{"1.0.pre", "1.0.preview1", -1},
+		{"3.4.0.preview1", "3.4.0.pre", 1},
+		{"1.0.0.beta2", "1.0.0.b", 1},
+		{"1.0.a", "1.0.alpha", -1},
+		{"2.0.rc", "2.0.rcx", -1},
 	}
 	for _, tt := range tests {
 		t.Run(fmt.Sprintf("%s vs %s", tt.v1, tt.v2), func(t *testing.T) {

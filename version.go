@@ -21,7 +21,7 @@ var (
 const (
 	// ref. https://github.com/rubygems/rubygems/blob/6914b4ec439ae1e7079b3c08576cb3fbce68aa69/lib/rubygems/version.rb#L157
 	versionPattern string = `[0-9]+(\.[0-9a-zA-Z]+)*(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?`
-	segmentPattern string = `[0-9]+|[a-zA-Z]`
+	segmentPattern string = `[0-9]+|[a-zA-Z]+`
 )
 
 func init() {
